@@ -58,12 +58,34 @@ dl{margin:0}dt{font-weight:600;color:var(--navy);margin-top:12px}dd{margin:0;col
 @media(max-width:860px){.two{grid-template-columns:1fr}}
 /* Page animations */
 @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-.hero .wrap>div:first-child{animation:rise .8s ease both}
+.hero .wrap>div:first-child>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .role{animation-delay:.05s!important}.hero h1{animation-delay:.18s!important}.hero p.lead{animation-delay:.32s!important}.hero .btns{animation-delay:.46s!important}
 .mosaic figure{animation:rise .9s ease both}
 .mosaic figure:nth-child(2){animation-delay:.2s}.mosaic figure:nth-child(3){animation-delay:.35s}
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
 .js .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.hero .wrap>div:first-child,.mosaic figure{animation:none}.js .reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hero .wrap>div:first-child>*,.mosaic figure{animation:none}.js .reveal{opacity:1;transform:none}}
+/* Staggered items and polish */
+.js .st{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.js .st.in{opacity:1;transform:none}
+h2{position:relative;padding-bottom:12px}
+h2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:56px;background:var(--blue);border-radius:2px;transform-origin:left;transition:transform .8s cubic-bezier(.2,.7,.2,1) .2s}
+.contact h2::after{background:#9cbcf2}
+.js h2.reveal::after{transform:scaleX(0)}.js h2.reveal.in::after{transform:scaleX(1)}
+.btn{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.btn.alt:hover{background:rgba(255,255,255,.08)}
+nav ul a{position:relative;padding:4px 0}
+nav ul a::after,.contact a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+nav ul a:hover::after,.contact a:hover::after{transform:scaleX(1)}
+.contact a{position:relative;text-decoration:none;padding:10px 16px;border:1px solid #3a5582;border-radius:6px;transition:background .3s ease,border-color .3s ease,transform .3s ease}
+.contact a:hover{background:rgba(255,255,255,.08);border-color:#9cbcf2;transform:translateY(-2px)}
+.contact a::after{left:16px;right:16px;width:auto;bottom:6px}
+.stats .wrap>div{transition:transform .3s ease}.stats .wrap>div:hover{transform:translateY(-3px)}
+.panel dt{transition:color .25s ease,padding .25s ease}.panel dt:hover{color:var(--blue);padding-left:4px}
+.grid3>div{transition:border-color .3s ease,transform .3s ease}.grid3>div:hover{border-color:var(--navy);transform:translateX(4px)}
+.job{transition:background .3s ease}.job:hover{background:linear-gradient(90deg,var(--sky),transparent 70%)}
+@media(prefers-reduced-motion:reduce){.js .st{opacity:1;transform:none;transition:none}*{transition-duration:0s!important}}
 /* Hover zoom on photos */
 .mosaic img{transition:transform .6s ease}
 .mosaic figure:hover img{transform:scale(1.1)}
@@ -213,6 +235,12 @@ dl{margin:0}dt{font-weight:600;color:var(--navy);margin-top:12px}dd{margin:0;col
    el.textContent=txt.replace(/\d+/g,function(n){return Math.round(n*e)});if(k<1)requestAnimationFrame(step)}
   requestAnimationFrame(step)})},{threshold:.5});
  stats.forEach(function(e){so.observe(e)});
+ var groups=[['.panel dl','dt,dd'],['.two ul','li'],['.job ul','li'],['.sub','h4,p,li'],['.grid3 ul','li'],['.stats .wrap','div'],['.contact .wrap','h2,p,a'],['#about .cols>div:first-child','p']];
+ var go=new IntersectionObserver(function(list){list.forEach(function(x){if(!x.isIntersecting)return;go.unobserve(x.target);
+  x.target.querySelectorAll('.st').forEach(function(c){c.classList.add('in')})})},{threshold:.1});
+ groups.forEach(function(g){document.querySelectorAll(g[0]).forEach(function(box){
+  var kids=box.querySelectorAll(g[1]);kids.forEach(function(k,i){k.classList.add('st');k.style.setProperty('--i',Math.min(i,12))});go.observe(box)})});
+ document.querySelector('.contact h2').classList.remove('st');
 })();
 </script>
 </body>
